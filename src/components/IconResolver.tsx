@@ -1,0 +1,76 @@
+import React from 'react';
+import {
+  Activity,
+  AlertOctagon,
+  BellOff,
+  BellRing,
+  CheckCheck,
+  ClipboardCheck,
+  Cpu,
+  CreditCard,
+  DollarSign,
+  Download,
+  FileSpreadsheet,
+  FileText,
+  Filter,
+  GitBranch,
+  HeartHandshake,
+  Layers,
+  LayoutGrid,
+  Package,
+  Plus,
+  RefreshCw,
+  Send,
+  Server,
+  ShieldAlert,
+  Siren,
+  Sparkles,
+  Terminal,
+  TrendingUp,
+  UserMinus,
+  Users,
+  Wrench,
+  Zap,
+} from 'lucide-react';
+
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Activity,
+  AlertOctagon,
+  BellOff,
+  BellRing,
+  CheckCheck,
+  ClipboardCheck,
+  Cpu,
+  CreditCard,
+  DollarSign,
+  Download,
+  FileSpreadsheet,
+  FileText,
+  Filter,
+  GitBranch,
+  HeartHandshake,
+  Layers,
+  LayoutGrid,
+  Package,
+  Plus,
+  RefreshCw,
+  Send,
+  Server,
+  ShieldAlert,
+  Siren,
+  Sparkles,
+  Terminal,
+  TrendingUp,
+  UserMinus,
+  Users,
+  Wrench,
+  Zap,
+};
+
+export const IconResolver: React.FC<{
+  name: string;
+  className?: string;
+}> = ({ name, className = 'w-4 h-4' }) => {
+  const Component = ICON_MAP[name] || LayoutGrid;
+  return <Component className={className} />;
+};
